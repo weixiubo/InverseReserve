@@ -198,7 +198,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "0a5d61d3c1ceaec022412e755cedb767ff77f6ae349e6985374ce6b2b0849427",
+      "sha256": "9e9ca11e43f7502fec8f61ccb4ded7b47153e2bb1c9f14540cd9da56a6c01fdf",
       "bytes": 1904
     },
     {
@@ -7063,8 +7063,8 @@
     },
     {
       "path": "uv.lock",
-      "sha256": "9c48425de1e5c4c205cc72c71865a642ffafd4d63a6dc38e3b37d8586f60e983",
-      "bytes": 170519
+      "sha256": "a03fb23901de31fc715d70c188e884275cbc3800d55525e53c044422d2dc8438",
+      "bytes": 172161
     }
   ],
   "material_policy": "Source exports include project code, documentation, tests, regression references and scientific verification resources.",
