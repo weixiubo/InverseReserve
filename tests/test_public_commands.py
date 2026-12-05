@@ -86,6 +86,20 @@ def test_completed_resume_checks_result_identity_and_does_not_execute_again(tmp_
         run(config, resume=True)
 
 
+@pytest.mark.parametrize("marker", ["[]", "null", '{"result_sha256": 123}', "not-json"])
+def test_resume_reports_malformed_completion_marker(tmp_path, monkeypatch, capsys, marker):
+    path = config_file(tmp_path)
+    config = read_config(path)
+    run(config)
+    (config.output / "complete.json").write_text(marker, encoding="utf-8")
+    monkeypatch.setattr("inversereserve.execution._execute", lambda *_: pytest.fail("resume reran episode"))
+
+    assert main(["run", "--config", str(path), "--resume"]) == 2
+    report = json.loads(capsys.readouterr().err)
+    assert report["status"] == "failed"
+    assert "completion marker" in report["error"]
+
+
 def test_interrupted_run_requires_fresh_environment(tmp_path):
     config = read_config(config_file(tmp_path))
     config.output.mkdir(parents=True)

@@ -42,8 +42,13 @@ def completed_run(path: Path, identity: dict[str, Any]) -> dict[str, Any]:
             f"Run {path} is incomplete; inspect it and choose a new run_id for a fresh environment"
         )
     protocol = json.loads(required[0].read_text())
-    complete = json.loads(required[2].read_text())
-    if protocol != identity or complete.get("result_sha256") != sha256_file(required[1]):
+    try:
+        complete = json.loads(required[2].read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise ValueError(f"Invalid completion marker: {required[2]}") from error
+    if not isinstance(complete, dict) or not isinstance(complete.get("result_sha256"), str):
+        raise ValueError(f"Invalid completion marker: {required[2]}")
+    if protocol != identity or complete["result_sha256"] != sha256_file(required[1]):
         raise ValueError("Existing run identity or result checksum differs")
     result = json.loads(required[1].read_text())
     if not isinstance(result, dict):
